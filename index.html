@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ejercicios APIs</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+  <section>
+
+    <h1>Ejercicio 1</h1>
+
+    <button id="btnPersonaje">
+      Mostrar personaje
+    </button>
+
+    <h2 id="nombrePersonaje"></h2>
+
+    <img id="imagenPersonaje" width="200">
+
+    <p id="estadoPersonaje"></p>
+
+  </section>
+
+  <section>
+
+    <h1>Ejercicio 2</h1>
+
+    <button id="btnUsuario">
+      Mostrar usuario
+    </button>
+
+    <h2 id="nombreUsuario"></h2>
+
+    <p id="emailUsuario"></p>
+
+    <p id="telefonoUsuario"></p>
+
+  </section>
+
+  <section>
+
+    <h1>Ejercicio 3</h1>
+
+    <button id="btnFrase">
+      Generar frase
+    </button>
+
+    <h2 id="frase"></h2>
+
+    <p id="autor"></p>
+
+  </section>
+
+
+  <script>
+    const btnPersonaje =
+      document.getElementById("btnPersonaje");
+
+    btnPersonaje.addEventListener("click", () => {
+
+      fetch("https://rickandmortyapi.com/api/character/1")
+
+        .then(response => response.json())
+
+        .then(data => {
+
+          document.getElementById("nombrePersonaje")
+            .textContent = data.name;
+
+          document.getElementById("imagenPersonaje")
+            .src = data.image;
+
+          document.getElementById("estadoPersonaje")
+            .textContent = "Estado: " + data.status;
+        });
+    });
+
+    const btnUsuario =
+      document.getElementById("btnUsuario");
+
+    btnUsuario.addEventListener("click", () => {
+
+      fetch("https://jsonplaceholder.typicode.com/users/1")
+
+        .then(response => response.json())
+
+        .then(data => {
+
+          document.getElementById("nombreUsuario")
+            .textContent = data.name;
+
+          document.getElementById("emailUsuario")
+            .textContent = "Email: " + data.email;
+
+          document.getElementById("telefonoUsuario")
+            .textContent = "Telefono: " + data.phone;
+        });
+    });
+
+    const btnFrase =
+      document.getElementById("btnFrase");
+
+    btnFrase.addEventListener("click", () => {
+
+      fetch("https://dummyjson.com/quotes/random")
+
+        .then(response => response.json())
+
+        .then(data => {
+
+          document.getElementById("frase")
+            .textContent = data.quote;
+
+          document.getElementById("autor")
+            .textContent = "Autor: " + data.author;
+        });
+    });
+
+  </script>
+
+</body>
+</html>
